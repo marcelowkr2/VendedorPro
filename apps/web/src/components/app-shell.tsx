@@ -6,6 +6,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { useAuthStore } from '../store/useAuthStore';
 import { cn } from '../lib/utils';
+import { InstallApp } from './install-app';
 
 const nav = [
   { href: '/dashboard', label: 'Dashboard', icon: '📊' },
@@ -63,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
+        <nav className="min-h-0 flex-1 overflow-y-auto p-3 space-y-1">
           {[...nav, ...(user.role === 'admin_global' ? [{ href: '/admin', label: 'Administração', icon: '⚙️' }] : [])].map((item) => (
             <Link
               key={item.href}
@@ -82,6 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="p-3 border-t border-slate-700">
+          <InstallApp className="mb-4 px-3 text-indigo-200" />
           <div className="flex items-center gap-3 mb-3">
             <div className="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-white text-xs">
               {user.name?.slice(0, 2).toUpperCase()}

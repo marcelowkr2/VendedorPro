@@ -49,6 +49,17 @@ Na primeira inicialização, o serviço da API sincroniza o schema Prisma e carr
 - API: http://localhost:4000/api/v1
 - Swagger: http://localhost:4000/api/v1/docs
 
+### Instalar no celular
+
+Abra a aplicação no navegador do celular. No Android, no menu do Chrome, escolha
+**Instalar aplicativo** ou **Adicionar à tela inicial**. No iPhone/iPad, abra no Safari,
+toque em **Compartilhar** e depois em **Adicionar à Tela de Início**. Após instalar,
+abra o VendedorPro pelo ícone na tela inicial.
+
+O aplicativo precisa de internet para consultar e alterar dados. Sem conexão, uma página
+informa que é necessário reconectar; dados comerciais e respostas da API não são armazenados
+em cache pelo service worker. A instalação exige HTTPS (ou localhost para testes).
+
 Login local de demonstração: `admin@vendedorpro.com` / `12345678`. Essa conta e a senha fixa são somente para desenvolvimento local; não use os dados de demonstração ou as variáveis padrão em produção.
 
 Para parar os serviços, use `Ctrl+C` e depois `docker compose down`. Os dados do PostgreSQL permanecem no volume `vendedorpro-pg`; para removê-los, execute `docker compose down -v`.

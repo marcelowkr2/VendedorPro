@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '../../store/useAuthStore';
 import toast from 'react-hot-toast';
+import { InstallApp } from '../../components/install-app';
 
 export function LoginClient() {
   const router = useRouter();
@@ -63,6 +64,7 @@ export function LoginClient() {
         <p className="mt-5 text-center text-sm text-slate-600">
           Ainda não tem conta? <Link href="/cadastro" className="font-semibold text-brand-700 hover:underline">Criar conta</Link>
         </p>
+        <InstallApp className="mt-5 text-center text-brand-700" />
         <p className="text-xs text-slate-400 text-center mt-6">BRL · PT-BR · America/Sao_Paulo</p>
       </div>
     </div>
